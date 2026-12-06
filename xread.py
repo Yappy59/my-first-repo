@@ -161,7 +161,19 @@ def _vx_tweet(t):
         replies=t.get("replies"),
         media=media,
         quote=_vx_tweet(quote) if isinstance(quote, dict) and quote else None,
+        article=_vx_article(t.get("article")),
     )
+
+
+def _vx_article(article):
+    # vxTwitter gives the title and a preview only, never the full body.
+    if not isinstance(article, dict) or not article:
+        return None
+    return {
+        "title": article.get("title"),
+        "preview": article.get("preview_text"),
+        "body": None,
+    }
 
 
 def fetch_vxtwitter(user, post_id):
